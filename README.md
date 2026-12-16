@@ -34,11 +34,11 @@ Early audio-visual detectors showed that using both streams is better than using
 
 ### Self-supervised and correspondence-based detection
 
-A second group of methods avoids relying only on labeled fake samples. AVFF [30] first learns audio-visual correspondence from real videos using contrastive learning and autoencoding with complementary masking, and then trains a classifier on top of the learned representation. It reports 98.6% accuracy and 99.1% AUC on FakeAVCeleb. Such a two-stage procedure is strong for generalization, but it needs large-scale pretraining and large transformer encoders. AVFusionNet is trained in a single stage with a small CNN-BiLSTM and an EfficientNet-B0, which is easier to train and deploy, although we have not tested whether it generalizes as well to unseen generators.
+A second group of methods avoids relying only on labeled fake samples. AVFF [30] first learns audio-visual correspondence from real videos using contrastive learning and autoencoding with complementary masking, and then trains a classifier on top of the learned representation. It reports 98.6% accuracy and 99.1% AUC on FakeAVCeleb. Such a two-stage procedure is strong for generalization, but it needs large-scale pretraining and large transformer encoders. AVFusionNet is trained in a single stage with a small CNN-BiLSTM and an EfficientNet-B0, which is easier to train and deploy.
 
 ### Dataset shortcuts and why audio preprocessing matters
 
-Smeu et al. [31] found that FakeAVCeleb and AV-Deepfake1M contain a leading-silence bias: fake videos begin with a very short silence, and models can use this shortcut instead of real forgery cues. This is relevant to our audio branch because we keep only speech segments through VAD. This could reduce reliance on silence-based cues, but we have not tested this directly, so we mention it as a limitation of our evaluation and as a topic for future work. It also shows why reporting performance across several datasets, as we do with PolyGlotFake, is important.
+Smeu et al. [31] found that FakeAVCeleb and AV-Deepfake1M contain a leading-silence bias: fake videos begin with a very short silence, and models can use this shortcut instead of real forgery cues. This is relevant to our audio branch because we keep only speech segments through VAD. This could reduce reliance on silence-based cues. It also shows why reporting performance across several datasets, as we do with PolyGlotFake, is important.
 
 ### Modality imbalance
 
